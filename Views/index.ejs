@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Tracker</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+    <div class="w-full min-h-screen bg-zinc-900">
+        <div class="form text-white p-10">
+            <form action="/create" method="post">
+                <input class="tracking-tighter p-3 w-full bg-zinc-700 rounded-md" type="text" name="title" placeholder="Enter task name">
+                <textarea class="p-3 mt-2 w-full bg-zinc-700 resize-none rounded-md" placeholder="Enter details" name="details"></textarea>
+                <input class="mt-2 px-5 py-2 rounded-md bg-blue-600" type="submit" value="Create task">
+            </form>
+        </div>
+        <div class="p-10 gap-3 flex flex-wrap">
+            <% if(files.length > 0) { %>
+
+                <% files.forEach(function(val){ %>
+                    <div class="w-72 px-3 rounded-md bg-zinc-700 py-3">
+
+                <h1 class= "text-white text-2xl"><%= val %></h1>
+
+                <a class=" text-blue-400 inline-block mt-3" href="#">Read More</a>
+
+            </div>
+
+                <%})%>
+
+            <%} else { %>
+                <h3 class="text-white text-md ">No task created Yet.</h3>  
+            <%}%>
+                        
+        </div>
+    </div>
+</body>
+</html>
