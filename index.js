@@ -46,4 +46,15 @@ app.post('/create',function(req,res){
         res.redirect("/");
     })
 })
+
+app.post('/delete',function(req,res){
+    fs.unlink(`./files/${req.body.filename}`,function(err){
+        if(err){
+            console.log(err);
+        }
+
+        res.redirect('/');
+    });
+})
+
 app.listen(3000);
