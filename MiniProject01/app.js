@@ -8,13 +8,17 @@ const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 
 const userModel = require("./models/user")
-const postModel = require("./models/post")
+const postModel = require("./models/post");
+const user = require("./models/user");
+const post = require("./models/post");
 app.use(express.json());
 app.use(express.urlencoded({extended:true}));
 app.set("view engine","ejs");
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
+
+
 app.get("/",(req,res)=>{
     res.render("index");
 })
@@ -63,8 +67,20 @@ app.post("/login", async (req,res)=>{
 
 app.get("/profile" , IsLoggedIn, async (req,res) =>{
   let user = await userModel.findOne({email : req.user.email}).populate("post")
-  
   res.render("profile" , {user})
+})
+
+app.get("/like/:id" , IsLoggedIn, async (req,res) =>{
+  let post = await postModel.findOne({ _id : req.params.id}).populate("user")
+ if(post.likes.indexOf(req.user.userid) === -1){
+ post.likes.push(req.user.userid); 
+ }
+ else {
+   post.likes.splice(post.likes.indexOf(req.user.userid), 1)
+ }
+ 
+  await post.save()
+  res.redirect("/profile")
 })
 
 app.post("/post",IsLoggedIn, async (req,res) =>{
