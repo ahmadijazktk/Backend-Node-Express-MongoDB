@@ -28,8 +28,8 @@
                     <span class="text-sm mt-2"> <%= post.likes.length %> likes</span>
                     <div class="btn flex mt-1 gap-3">
                         <a href="/like/<%= post._id %>" class="text-blue-500">
-                            <%= post.likes.indexOf(user._id)===-1 ? "Like" : "Unlike" %></a>
-                        <a href="" class="text-zine-900 ">Edit</a>
+                            <%= post.likes.indexOf(user._id) === -1 ? "Like" : "Unlike" %></a>
+                        <a href="/edit/<%= post._id%>" class="text-zine-900 ">Edit</a>
                     </div>
                 </div>
             <% }) %>
